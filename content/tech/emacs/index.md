@@ -1,7 +1,7 @@
 +++
 date = '2026-12-07T09:40:40+06:30'
 draft = false
-title = 'Distro, Editor Hopping and Emacs'
+title = 'GNU Emacs Customization'
 categories = ["tech", "editor"]
 tags = ["emacs", "editor", "ide"]
 [params.add]
@@ -10,9 +10,9 @@ tags = ["emacs", "editor", "ide"]
 
 About ten years ago, I was distro hopping between and among [Ubuntu](https://ubuntu.com/), [Debian](https://www.debian.org/), [Fedora](https://fedoraproject.org/), [Arch](https://archlinux.org/), even [Slackware](http://www.slackware.com/), etc. Finally, it has already been about ten years I ended up bonding with [ArchLinux](https://archlinux.org/).
 
-Now, I am getting fever of editor hopping. It is uncontrolable to switch from one editor to another since I have started my [Astro](https://astro.build/) projects using [VSCode](https://code.visualstudio.com/). Before I did my bash/dash scripting in [Neovim](https://neovim.io/) for my Arch Linux system like status bar script for [Sway](https://swaywm.org/) status bar, mshii and so on. After I started web developing with [Hugo](https://gohugo.io/) and [Astro](https://astro.build/) in [VSCode](https://code.visualstudio.com/), I started looking at anothers like [Neovim](https://neovim.io/), [Helix](https://helix-editor.com/), [Emacs](https://www.gnu.org/software/emacs/), [Zed](https://zed.dev/) and so on. All of them are great but the one getting me interested is [Emacs](https://www.gnu.org/software/emacs/) of [https://www.gnu.org/](https://www.gnu.org/).
+Now, I am getting fever of editor hopping. It is uncontrollable to switch from one editor to another since I have started my [Astro](https://astro.build/) projects using [VSCode](https://code.visualstudio.com/). Before I did my bash/dash scripting in [Neovim](https://neovim.io/) for my Arch Linux system like status bar script for [Sway](https://swaywm.org/) status bar, mshii and so on. After I started web developing with [Hugo](https://gohugo.io/) and [Astro](https://astro.build/) in [VSCode](https://code.visualstudio.com/), I started looking at another like [Neovim](https://neovim.io/), [Helix](https://helix-editor.com/), [GNU Emacs](https://www.gnu.org/software/emacs/), [Zed](https://zed.dev/) and so on. All of them are great but the one getting me interested is [GNU Emacs](https://www.gnu.org/software/emacs/) of [https://www.gnu.org/](https://www.gnu.org/).
 
-Emacs, also called **Gnu Emacs** is an extensible, customizable, free and libre text editor and more. At its core is an interpreter for Emacs Lisp, a dialect of the Lisp programming language with extensions to support text editing.
+Emacs, also called **Gnu Emacs** is an extensible, customizable, free text editor and more. At its core is an interpreter for Emacs Lisp, a dialect of the Lisp programming language with extensions to support text editing.
 
 Emacs customization is in `~/.emacs`, `~/.emacs.el`, `~/.emacs.d/init.el` or `~/.config/emacs/init.el`. The info node `Init File` can be seen at `(info "(emacs) Init File")`.
 
@@ -46,7 +46,7 @@ M-x package-install RET multiple-cursor RET
 
 ## Opening External Application{.mb0}
 
-To open external application like terminal is pressing `M-&` followed by <application-name> like `M-& alacritty`. But it also opens a mini buffer inside Emacs itself. It is not desirable. To handle it, the following fuction is good.
+To open external application like terminal is pressing `M-&` followed by <application-name> like `M-& alacritty`. But it also opens a mini buffer inside Emacs itself. It is not desirable. To handle it, the following function is good.
 
 ``` elisp {text="~/.emacs"}
 (defun my/open-alacritty ()
