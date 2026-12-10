@@ -39,12 +39,20 @@ Treesitter သည် syntax highlighting နှင့် indentation တို�
         (markdown-mode . gfm-mode)))
 ```
 
-typescript ကဲ့သို့ typescript-mode မရှိလျှင် file extension ကို အခြေခံ၍ အောက်ပါအတိုင်း ပြောင်းလဲနိုင်သည်။
+အထက်ပါ customization ကို `M-x customize` ထို့နောက် `Files > Find File` အုပ်စုအောက်ရှိ `major-mode-remap-alist` တွင်လည်း ထည့်သွင်းနိုင်သည်။ ထိုသို့ထည့်သွင်းရာတွင် Corfu ၏ completion suggestion များကိုတော့ ရတော့မည်မဟုတ်။ typescript ကဲ့သို့ typescript-mode မရှိလျှင် file extension ကို အခြေခံ၍ အောက်ပါအတိုင်း ပြောင်းလဲနိုင်သည်။
 
 ``` elisp {text="~/.emacs"}
 (add-to-list 'auto-mode-alist '("\\.ts\\'" . typescript-ts-mode))
 (add-to-list 'auto-mode-alist '("\\.astro\\'" . astro-ts-mode))
 ```
+
+### Mode{.mb0}
+
+Emacs တွင် major mode နှင့် minor mode ဟူ၍ ရှိသည်။ current buffer ၏ major mode ကို စစ်ဆေးကြည့်ရှုရန်အတွက် `C-h m` သို့မဟုတ် `C-h v major-mode` သို့မဟုတ် mode line (Emacs window ၏ အောက်ခြေတွင်ရှိသော ဘားတန်း) ပေါ်တွင် ကြည့်နိုင်သည်။ major mode နှင့် minor mode များကို ကွင်းစ ကွင်းပိတ် အတွင်း ဖော်ပြသည်။ ရှိသော major mode အားလုံးကို ကြည့်ရှုရန် -
+
+- `C-h v auto-mode-alist` → file extensions နှင့် patterns တို့အပေါ်အခြေခံသော major mode များကိုပြပေးခြင်းဖြစ်သည်။ major mode များကိုသာ ရှာရန်အတွက် အယုံကြည်ရဆုံးနည်းလမ်းဖြစ်သည်။
+- `C-h a -mode$` → (apropos-command) -mode ဖြင့်ဆုံးသော command အားလုံးကို ရှာဖွေဖော်ပြပေးခြင်းဖြစ်သည်။ major mode များအပြင် minor mode များကိုလည်း ရှာ၍ရနိုင်သည်။ ထို့အပြင် `C-h a -ts-mode$` ဖြင့် tree-sitter mode များကို ရှာတွေ့နိုင်သည်။
+- `M-x *-mode <TAB>` →  tab-completion ကို အသုံးပြု၍ ဖြစ်နိုင်သော command များကို ရှာခြင်းဖြစ်သည်။ အထက်ပါနည်းနှင့် ရလာဒ်ဆင်တူသည်။ ဤနည်းတွင် `*-mode$` ဟု အဆုံးတွင် `$` ထည့်၍မရသည်ကို သတိပြုပါ။ ပြန်ထွက်ရန် `C-g` ကိုနှိပ်ပါ။
 
 ### Eglot (LSP){.mb0}
 
@@ -85,11 +93,28 @@ Emacs သည် ဗားရှင်း 28 မှစ၍ package archive မျ�
 
 ### Input Methoths{.mb0}
 
-အင်္ဂလိပ်မဟုတ်သော စာများရိုက်ရန် operating system တွင် configure လုပ်ထားသော keyboard layout toggle ကို သုံးခြင်းထက် Emacs ၏ input method ကို သုံးရသည်။ ထိုမှာသာ English keyboard မဟုတ်သော အခြေအနေတွင်လည်း keymap များကို နှိပ်၍ရမည်ဖြစ်သည်။ `C-\` ကိုနှိပ်၍ အလိုရှိသော input method ကို ထည့်သွင်းနိုင်သည်။ ဥပမာ `C-\` ထို့နောက် `burmese` တို့ကို နှိပ်၍ မြန်မာစာရယူနိုင်သည်။ ထို့နောက် အင်္ဂလိပ်-မြန်မာ ပြောင်းရန်အတွက် `C-\` ကိုနှိပ်ရန်သာ လိုတော့သည်။ input method များကို `M-x list-input-methods` ဖြင့်ရှာဖွေနိုင်သည်။
+အင်္ဂလိပ်မဟုတ်သော စာများရိုက်ရန် operating system တွင် configure လုပ်ထားသော keyboard layout toggle ကို သုံးခြင်းထက် Emacs ၏ input method ကို သုံးရသည်။ ထိုမှာသာ English keyboard မဟုတ်သော အခြေအနေတွင်လည်း keymap များကို နှိပ်၍ရမည်ဖြစ်သည်။ `C-\` ကိုနှိပ်၍ အလိုရှိသော input method ကို ထည့်သွင်းနိုင်သည်။ ဥပမာ `C-\` ထို့နောက် `burmese` တို့ကို နှိပ်၍ မြန်မာစာရယူနိုင်သည်။ ထို့နောက် အင်္ဂလိပ်-မြန်မာ ပြောင်းရန်အတွက် `C-\` ကိုနှိပ်ရန်သာ လိုတော့သည်။ input method များကို `M-x list-input-methods` ဖြင့်ရှာဖွေနိုင်သည်။ 
 
-input method ထည့်သွင်းရန်အတွက် `C-\` ထို့နောက် `burmese` ကိုနှိပ်ခြင်းမှာ ယာယီသာဖြစ်သည်။ Emacs ကိုပိတ်လိုက်လျှင် နောက်တစ်ကြိမ်အတွက် နောက်တစ်ခါပြန်လုပ်ရမည်ဖြစ်သည်။ ၎င်းကို permanent ဖြစ်စေရန် `M-x customize` တွင် `input-method` ဟုရိုက်ရှာပြီး `Default Input Method` တွင် `burmese` ကိုထည့်ရသည်။ ဤနေရာတွင် သတိပြုရမည့် တစ်ချက်ရှိသည်။ `M-x list-input-methods` တွင်ရှာလျှင် `burmese-visual` နှင့် `burmese` နှစ်မျိုးတွေ့ရသည်။ `burmese-visual` သည် စကားလုံးများကို မြင်ရသည့်အတိုင်း ရိုက်နိုင်သော စနစ်ဖြစ်သည်။ ဥပမာ **သဝေထိုး + ဗျည်း** ကို ၎င်းအစဥ်အတိုင်း ရိုက်၍ရပြီး `burmese` ကိုသုံးလျှင် **ဗျည်း + သဝေထိုး** ဟု ရိုက်မှရသည်။
+input method ထည့်သွင်းရန်အတွက် `C-\` ထို့နောက် `burmese` ကိုနှိပ်ခြင်းမှာ ယာယီသာဖြစ်သည်။ Emacs ကိုပိတ်လိုက်လျှင် နောက်တစ်ကြိမ်အတွက် နောက်တစ်ခါပြန်လုပ်ရမည်ဖြစ်သည်။ ၎င်းကို permanent ဖြစ်စေရန် `M-x customize` တွင် `input-method` ဟုရိုက်ရှာပြီး `Default Input Method` တွင် `burmese` ကိုထည့်ရသည်။ `C-x RET C-\ RET` ထို့နောက် input method name ဥပမာ `burmese` တို့ကို ရိုက်ထည့်၍လည်း ထည့်သွင်းနိုင်သည်။
+
+ဤနေရာတွင် သတိပြုရမည့် တစ်ချက်ရှိသည်။ `M-x list-input-methods` တွင်ရှာလျှင် `burmese-visual` နှင့် `burmese` နှစ်မျိုးတွေ့ရသည်။ `burmese-visual` သည် စကားလုံးများကို မြင်ရသည့်အတိုင်း ရိုက်နိုင်သော စနစ်ဖြစ်သည်။ ဥပမာ **သဝေထိုး + ဗျည်း** ကို ၎င်းအစဥ်အတိုင်း ရိုက်၍ရပြီး `burmese` ကိုသုံးလျှင် **ဗျည်း + သဝေထိုး** ဟု ရိုက်မှရသည်။
 
 နောက်ထပ်အခက်အခဲတစ်ခုမှာ **၏** ကို ရိုက်မရခြင်းဖြစ်သည်။ **၏** အတွက် \ ကိုရိုက်လျှင် \ သာရသည်။ အကောင်းဆုံးဖြေရှင်းနည်းမှာ **၏** ၏ Unicode နံပါတ် U+104F ကို တိုက်ရိုက် ရိုက်ထည့်လိုက်ခြင်းသာဖြစ်သည်။ Emacs တွင် ယူနီကုတ်နံပါတ် ရိုက်ရန်အတွက် `C-x 8` ထို့နောက် **ယူနီကုတ်နံပါတ်** (U+ မပါ၊ ၎င်းနောက်ရှိနံပါတ်) ကိုရိုက်ရသည်။ ဥပမာ **၏** ထွက်ရန်အတွက် `C-x 8 RET 104f RET` ကို နှိပ်ရသည်။ `RET` သည် `Enter` ဖြစ်သည်။
 
-See also: [GNU Emacs Customization](/tech/emacs)
+### Spellcheck (flyspell){.mb0}
 
+Spell checking အတွက် aspell နှင့် အနည်းဆုံး aspell-en (English အတွက်) တို့ကို ကွန်ပျူတာ၏ Operating System တွင် install လုပ်ထားရန်လိုသည်။ ပြီးလျှင် `M-x flyspell-buffer` ဖြင့် current buffer ၏ စာလုံးပေါင်းအားလုံးကို စစ်ဆေးနိုင်သည်။ `M-x flyspell-mode` သည် စာရိုက်နေစဥ်အတွင်း စာလုံးပေါင်း စစ်ဆေးရန် ဖြစ်သည်။ ထိုနှစ်ခုကို တွဲ၍ toggle လုပ်နိုင်ရန်အတွက် အောက်ပါအတိုင်း function တစ်ခုရေးထားခြင်းက အကောင်းဆုံးဖြစ်သည်။
+
+``` elisp
+(defun my/toggle-flyspell ()
+  "Toggle flyspell-mode and run flyspell-buffer"
+  (interactive)
+  (if (bound-and-true-p flyspell-mode)
+      (flyspell-mode -1)
+    (flyspell-mode 1)
+    (flyspell-buffer)))
+(keymap-global-set "<f8>" #'my/toggle-flyspell)
+```
+
+See also: [GNU Emacs Customization](/tech/emacs)
+{.mt3rem}
