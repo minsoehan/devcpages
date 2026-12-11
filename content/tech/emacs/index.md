@@ -46,7 +46,7 @@ M-x package-install RET multiple-cursor RET
 
 ## Opening External Application{.mb0}
 
-To open external application like terminal is pressing `M-&` followed by <application-name> like `M-& alacritty`. But it also opens a mini buffer inside Emacs itself. It is not desirable. To handle it, the following function is good.
+To open external application like terminal is pressing `M-&` followed by application-name like `M-& alacritty`. But it also opens a mini buffer inside Emacs itself. It is not desirable. To handle it, the following function is good.
 
 ``` elisp {text="~/.emacs"}
 (defun my/open-alacritty ()
