@@ -27,7 +27,7 @@ Dired (Directory Editor) is a read-only buffer containing a listing of directory
 ``` elisp {text="~/.emacs"}
 (keymap-global-set "C-x d" 'dired-jump)
 (with-eval-after-load 'dired
-  (keymap-set dired-mode-map "C-d" #'dired-jump)
+  (keymap-set dired-mode-map "C-d" #'dired-jump))
 ```
 
 ## Multiple Cursor{.mb0}
@@ -73,6 +73,139 @@ Keyboard macro is setting sequence of keys as in Neovim. For example, setting `C
 (keymap-global-set "C-S-k" #'msh-kill-line)
 (defalias 'select-line (kmacro "C-a C-SPC C-e"))
 (keymap-global-set "C-S-x" #'select-line)
+```
+
+## Minimal Starter Pack{.mb0}
+
+The following is minimal starter pack excluding most variable customized by GUI. Save it to `~/.emacs.d/minstp.el`, for instance and load it in `~/.emacs` file with `(load-file "~/.emacs.d/minstp.el")`.
+
+``` elisp {text="~/.emacs.d/minstp.el"}
+;; -*- lexical-binding: t; -*-
+;; msh separate emacs customization starter pack
+;; keymaps
+(keymap-global-set "C-q" 'kill-current-buffer)
+(keymap-global-set "C-x q" 'quoted-insert)
+(keymap-global-set "C-l" 'forward-char)
+(keymap-global-set "M-l" 'forward-word)
+(keymap-global-set "C-S-p" 'beginning-of-buffer)
+(keymap-global-set "C-S-n" 'end-of-buffer)
+(keymap-global-set "C-x d" 'dired-jump)
+(with-eval-after-load 'dired
+  (keymap-set dired-mode-map "C-d" #'dired-jump))
+(defalias 'msh-new-line (kmacro "C-e <return>"))
+(keymap-global-set "S-<return>" #'msh-new-line)
+(defalias 'msh-select-line (kmacro "C-a C-SPC C-e"))
+(keymap-global-set "C-S-x" #'msh-select-line)
+(defalias 'msh-cut-line (kmacro "C-a C-k"))
+(keymap-global-set "C-S-k" #'msh-cut-line)
+(defalias 'msh-tag-close (kmacro "C-f C-c / M-b C-b C-b"))
+(keymap-global-set "C-<return>" #'msh-tag-close)
+;; spell check (flyspell-mode)
+(defun my/toggle-flyspell ()
+  "Toggle flyspell-mode and run flyspell-buffer"
+  (interactive)
+  (if (bound-and-true-p flyspell-mode)
+      (flyspell-mode -1)
+    (flyspell-mode 1)
+    (flyspell-buffer)))
+(keymap-global-set "<f8>" #'my/toggle-flyspell)
+;; open terminal (alacritty or ?)
+(defun my/open-terminal ()
+  "Open terminal in current buffer or project directory without a popup buffer."
+  (interactive)
+  (let* ((proj (project-current))
+         (dir (if proj (project-root proj) default-directory)))
+    (start-process "alacritty" nil "alacritty" "-T" "mshfloat" "--working-directory" (expand-file-name dir))))
+(keymap-global-set "C-S-t" #'my/open-terminal)
+;; tree-sitter
+(setq major-mode-remap-alist
+      '((html-mode . html-ts-mode)
+        (mhtml-mode . mhtml-ts-mode)
+        (css-mode . css-ts-mode)
+        (js-mode . js-ts-mode)
+        (markdown-mode . gfm-mode)))
+(add-to-list 'auto-mode-alist '("\\.ts\\'" . typescript-ts-mode))
+;; required vscode-html-language-server installed
+;; required vscode-css-language-server installed
+;; required typescript-language-server installed
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(mhtml-ts-mode . ("vscode-html-language-server" "--stdio"))))
+(add-hook 'html-ts-mode-hook 'eglot-ensure)
+(add-hook 'css-ts-mode-hook 'eglot-ensure)
+(add-hook 'js-ts-mode-hook 'eglot-ensure)
+(add-hook 'typescript-ts-mode-hook 'eglot-ensure)
+;; language indentation
+(with-eval-after-load 'mhtml-ts-mode
+  (setq html-ts-indent-offset 4))
+(with-eval-after-load 'typescript-ts-mode
+  (setq typescript-ts-indent-offset 4))
+```
+
+## Must Have Package Archive{.mb0}
+
+Emacs enables `GNU Elpa` and `NonGNU Elpa` package archives by default. A must have third party package archive is [MELPA](https://github.com/melpa/melpa). To enable it:
+
+``` elisp {text="~/.emacs"}
+(require 'package)
+(add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t)
+;; Comment/uncomment this line to enable MELPA Stable if desired.
+;; See `package-archive-priorities` and `package-pinned-packages`.
+;; Most users will not need or want to do this.
+;; (add-to-list 'package-archives
+;;              '("melpa-stable" . "https://stable.melpa.org/packages/") t)
+(package-initialize)
+```
+
+Note: Required to run `M-x package-refresh-contents` or `M-x package-list-packages` to ensure that Emacs has fetched the `MELPA` package list before package can be installed with `M-x package-install` or similar way.
+
+## Must Have Packages{.mb0}
+
+In Emacs, [Eglot](https://www.gnu.org/software/emacs/manual/html_mono/eglot.html) required for [LSP](https://wiki.archlinux.org/title/Language_Server_Protocol) is already installed. But there are several must-have packages for programming development. They are:
+
+- [corfu](https://github.com/minad/corfu) for auto-completion, install it and, immediately, `M-x customize` then `Convenience` group. `Corfu` can be found at the bottom. It is ready in `ELPA`.
+- [multiple-cursor](https://github.com/magnars/multiple-cursors.el) for multi-cursor function. Ready in `ELPA`.
+- [drag-stuff](https://github.com/rejeep/drag-stuff.el) for dragging line or selected lines, or even word up & down and left & right using `M-<up/down/left/right>`. It is recommended for installing via `ELPA`.
+- [expand-region](https://github.com/magnars/expand-region.el) for selecting inner contents enclosed by paired characters like: `"to be selected"`. It is available on `MELPA`.
+- [dtrt-indent](https://github.com/jscheid/dtrt-indent/tree/master) for right (not 100%) indentation adapting old indentation. It is available on `MELPA`.
+- [markdown-mode](https://github.com/nex3/markdown-mode/tree/master) for markdown format. It is on both of `ELPA` and `MELPA` but recommended for installing from `MELPA`.
+- [yasnippet](https://github.com/joaotavora/yasnippet) for correct accepting suggestion of LSP completion. It is also on both of `ELPA` and `MELPA` but recommended for installing from `MELPA`.
+- maybe many more over time.
+
+Minimum customization for some of those packages:
+{.mb0}
+
+``` elisp
+;; require external packages. some requires MELPA
+;; require markdown-mode
+(setq major-mode-remap-alist
+      '(markdown-mode . gfm-mode))
+;; require drag-stuff package
+(drag-stuff-global-mode 1)
+(drag-stuff-define-keys)
+;; require multiple-cursor
+(keymap-global-set "C->" 'mc/mark-next-like-this)
+(keymap-global-set "C-<" 'mc/mark-previous-like-this)
+(keymap-global-set "M-." 'mc/mark-all-like-this)
+;; require expand-region
+(keymap-global-set "C-=" 'er/expand-region)
+```
+
+## Astro Language Server Setup{.mb0}
+
+[Astro](https://astro.build/) is popular web framework. To work on astro project in Emacs, install astro language server using `npm i -g @astrojs/language-server` then install `astro-ts-mode` from `MELPA` using `M-x package-install RET astro-ts-mode`. Finally, setup as follows:
+
+``` elisp
+;; astro language server setup
+;; require astro-language-server installed
+(add-to-list 'auto-mode-alist '("\\.astro\\'" . astro-ts-mode))
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               '(astro-ts-mode . ("astro-ls" "--stdio"
+                                  :initializationOptions
+                                  (:typescript (:tsdk "/usr/lib/node_modules/typescript/lib"))))))
+(with-eval-after-load 'astro-ts-mode
+  (setq astro-ts-mode-indent-offset 4))
 ```
 
 ## Minimal Customization Example{.mt3rem}
