@@ -116,5 +116,9 @@ Spell checking အတွက် aspell နှင့် အနည်းဆုံ�
 (keymap-global-set "<f8>" #'my/toggle-flyspell)
 ```
 
+### Tips and Tricks{.mb0}
+
+Language mode နှင့် Language Treesitter Mode (ဥပမာ - mhtml-ts-mode, typescript-ts-mode) များ၏ -hook (ဥပမာ - mhtml-ts-mode-hook နှင့် typescript-ts-mode-hook) များကို corfu auto completion suggestion တွင် မပေါ်လျှင် `M-x load-library` ထို့နောက် Language Mode သို့မဟုတ် Language Treesitter Mode အမည်ကို ရိုက်ထည့်၍ သက်ဆိုင်ရာ library ကို ဆွဲတင်လိုက်မှ -hook ပေါ်လာမည် ဖြစ်သည်။ ဥပမာ `M-x load-library RET typescript-ts-mode` ကိုရိုက်လျှင် corfu auto completion suggestion list တွင် `typescript-ts-mode-hook` ပေါ်လာမည်ဖြစ်သည်။
+
 See also: [GNU Emacs Customization](/tech/emacs)
 {.mt3rem}
