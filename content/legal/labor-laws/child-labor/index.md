@@ -3,6 +3,8 @@ date = '2026-12-14T15:43:04+06:30'
 draft = false
 title = 'ကလေးလုပ်သားဆိုင်ရာ ပြဌာန်းချက်များ'
 description = 'Child labor provisions in Myanmar 1951, The Factories Act.'
+[params.add]
+  regshare = true
 +++
 
 ## ၁၉၅၁ ခုနှစ်၊ အလုပ်ရုံများအက်ဥပဒေ{.mb0}

@@ -2,29 +2,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
-    {{ if .IsHome }}
-        {{ site.Title }}
-    {{ else }}
-        {{ printf "%s | %s" .Title site.Title }}
-    {{ end }}
+  {{ if .IsHome }}
+  {{ site.Title }}
+  {{ else }}
+  {{ printf "%s | %s" .Title site.Title }}
+  {{ end }}
 </title>
 
-<meta name="description" content="{{ with .Description }}{{ . }} {{ end }}Personal website of Min Soe Han – sharing tech notes on Linux, Bash, Dash, JavaScript, Hugo, Cloudflare, plus insights on Myanmar Labour Laws, legal articles, and open diary stories.">
+<meta name="description"
+  content="{{ with .Description }}{{ . }} {{ end }}Personal website of Min Soe Han – sharing tech notes on Linux, Bash, Dash, JavaScript, Hugo, Cloudflare, plus insights on Myanmar Labour Laws, legal articles, and open diary stories.">
 
 <link rel="canonical" href="{{ .Permalink }}" />
 
 <!-- Social -->
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}">
-<meta property="og:description" content="{{ with .Description }}{{ . }} {{ else }}Personal website of Min Soe Han …{{ end }}">
+<meta property="og:description"
+  content="{{ with .Description }}{{ . }} {{ else }}Personal website of Min Soe Han …{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:image" content="{{ with .Params.featured_image }}{{ . }}{{ else }}/images/msh-default-photo.png{{ end }}">
+<meta property="og:image"
+  content="{{ with .Params.featured_image }}{{ . }}{{ else }}/images/msh-default-photo.png{{ end }}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}">
-<meta name="twitter:description" content="{{ with .Description }}{{ . }} {{ else }}Personal website of Min Soe Han …{{ end }}">
-<meta name="twitter:image" content="{{ with .Params.featured_image }}{{ . }}{{ else }}/images/msh-default-photo.png{{ end }}">
+<meta name="twitter:description"
+  content="{{ with .Description }}{{ . }} {{ else }}Personal website of Min Soe Han …{{ end }}">
+<meta name="twitter:image"
+  content="{{ with .Params.featured_image }}{{ . }}{{ else }}/images/msh-default-photo.png{{ end }}">
 
 <!-- Sitemap + icons -->
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -44,10 +49,10 @@
 <!-- Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9H7R6FMDJ6"></script>
 <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-9H7R6FMDJ6');
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9H7R6FMDJ6');
 </script>
 
 {{ partialCached "head/base.html" . }}
@@ -55,26 +60,29 @@
 {{ partialCached "head/footer.html" . }}
 
 {{ if .IsHome }}
-    {{ partialCached "head/home.html" . }}
+{{ partialCached "head/home.html" . }}
 {{ else if .IsSection }}
-    {{ partialCached "head/section.html" . }}
+{{ partialCached "head/section.html" . }}
 {{ else if .IsPage }}
-    {{ partialCached "head/page.html" . }}
+{{ partialCached "head/page.html" . }}
 {{ else if eq .Kind "taxonomy" }}
-    {{ partialCached "head/taxonomy.html" . }}
+{{ partialCached "head/taxonomy.html" . }}
 {{ else if eq .Kind "term" }}
-    {{ partialCached "head/term.html" . }}
+{{ partialCached "head/term.html" . }}
 {{ end }}
 
 {{ if .Params.add.search }}
-    {{ partialCached "head/search.html" . }}
+{{ partialCached "head/search.html" . }}
 {{ end }}
 {{ if .Params.add.overtimeformula }}
-    {{ partialCached "head/overtime-formula.html" . }}
+{{ partialCached "head/overtime-formula.html" . }}
 {{ end }}
 {{ if .Params.add.filetree }}
-    {{ partialCached "head/file-tree.html" . }}
+{{ partialCached "head/file-tree.html" . }}
 {{ end }}
 {{ if .Params.add.codeblock }}
-    {{ partialCached "head/code-header.html" . }}
+{{ partialCached "head/code-header.html" . }}
+{{ end }}
+{{ if .Params.add.regshare }}
+{{ partialCached "head/regshare.html" . }}
 {{ end }}
