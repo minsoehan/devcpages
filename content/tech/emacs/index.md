@@ -170,6 +170,7 @@ In Emacs, [Eglot](https://www.gnu.org/software/emacs/manual/html_mono/eglot.html
 - [dtrt-indent](https://github.com/jscheid/dtrt-indent/tree/master) for right (not 100%) indentation adapting old indentation. It is available on `MELPA`.
 - [markdown-mode](https://github.com/nex3/markdown-mode/tree/master) for markdown format. It is on both of `ELPA` and `MELPA` but recommended for installing from `MELPA`.
 - [yasnippet](https://github.com/joaotavora/yasnippet) for correct accepting suggestion of LSP completion. It is also on both of `ELPA` and `MELPA` but recommended for installing from `MELPA`.
+- [diff-hl](https://elpa.gnu.org/packages/diff-hl.html) for highlighting fring column beside lines any changes waiting for commit. It is available on `ELPA` and very first.
 - maybe many more over time.
 
 Minimum customization for some of those packages:
